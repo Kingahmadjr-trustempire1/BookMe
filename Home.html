@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOKME - Book Anything, Anywhere</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F2F6FF;padding-bottom:80px}
+.ticker{background:#111;color:#FFD166;padding:8px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold}
+.ticker span{display:inline-block;animation:move 30s linear infinite}@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.head{display:flex;justify-content:space-between;align-items:center;padding:14px 15px;background:#fff}
+.logo{font-size:28px;font-weight:900;color:#2563EB}.logo span{color:#FF5A00}
+.searchbar{background:#fff;border-radius:25px;padding:12px 14px;margin:5px 15px;display:flex;gap:8px;box-shadow:0 2px 8px #ddd;color:#777}
+.selects{display:flex;gap:8px;padding:8px 15px}.selects select{background:#fff;border:2px solid #FFB800;border-radius:12px;padding:9px 8px;font-weight:bold;flex:1}
+.hero{background:linear-gradient(135deg,#2563EB,#00A8FF);color:#fff;border-radius:18px;margin:10px 15px;padding:22px;text-align:center}
+.hero h2{font-size:24px;line-height:1.3}.hero p{font-size:13px;opacity:.9;margin:8px 0 15px}
+.hero button{background:#FF7A00;color:#fff;border:none;padding:12px 22px;border-radius:25px;font-weight:bold;font-size:15px}
+.secHead{display:flex;justify-content:space-between;padding:12px 15px}.secHead a{color:#6A3DF0;font-weight:bold}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#fff;border-radius:16px;padding:18px;text-align:center;box-shadow:0 3px 10px #eee;cursor:pointer}.card div{font-size:34px}.card b{font-size:15px;display:block;margin-top:6px}.card small{color:#888;font-size:12px}
+.card:hover{transform:scale(1.03)}
+.wide{grid-column:1/3;display:flex;gap:14px;align-items:center;text-align:left;padding:16px}
+.cityRow{display:flex;gap:10px;overflow:auto;padding:10px 15px}.city{min-width:140px;border-radius:14px;overflow:hidden;position:relative;height:120px}.city img{width:100%;height:100%;object-fit:cover}.city b{position:absolute;bottom:8px;left:8px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.feat{margin:12px 15px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px #eee;display:flex;gap:12px;padding:12px;align-items:center}.feat img{width:90px;height:90px;border-radius:12px;object-fit:cover}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.bottom div{text-align:center;font-size:11px;color:#888}.bottom div.active{color:#2563EB;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;align-items:flex-end}.modal.open{display:flex}.box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.box input,.box select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}.box button{width:100%;padding:13px;background:#FF5A00;color:#fff;border:none;border-radius:10px;font-weight:bold;margin-top:10px}
+.close{float:right;font-size:22px;cursor:pointer}.helpbtn{position:fixed;bottom:80px;right:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:25;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
+</style></head><body>
+
+<div class="ticker"><span>🌍 WORLDWIDE • Lagos, Nigeria • Dubai, UAE • Paris, France • New York, USA • London, UK • Yaounde, Cameroon • Douala, Cameroon • Nairobi, Kenya • Abuja, Nigeria • Toronto, Canada • Johannesburg, South Africa • BOOKME - BOOK ANYTHING, ANYWHERE • </span></div>
+
+<div class="head"><div class="logo">BOOK<span>ME</span></div><div style="font-size:22px">🔔 <span onclick="openModal('authModal')">👤</span></div></div>
+
+<div class="searchbar">🔍 <input id="homeSearch" style="border:none;outline:none;flex:1" placeholder="Where do you want to go? Lagos, Dubai, Paris..."></div>
+<div class="selects">
+<select><option>🇨🇲 Cameroon</option><option>🇳🇬 Nigeria</option><option>🇰🇪 Kenya</option><option>🇬🇭 Ghana</option><option>🇺🇸 USA</option><option>🇬🇧 UK</option><option>🇦🇪 Dubai</option><option>🇫🇷 France</option></select>
+<select><option>FCFA</option><option>$ USD</option><option>₦ Naira</option><option>€ Euro</option><option>£ Pound</option></select>
+<select><option>Français</option><option>English</option><option>Fulfulde</option></select>
+</div>
+
+<div class="hero"><h2>Book Your Next<br>Adventure - Anywhere</h2><p>Hotels, Food, Rides, Flights, Houses, Talent - Worldwide, One App</p><button onclick="openModal('authModal')">Join BOOKME - It's Free →</button></div>
+
+<div class="secHead"><b>All Services - Worldwide</b><span>6 Services • 50+ Countries</span></div>
+<div class="grid">
+<div class="card" onclick="location.href='index.html'"><div>🏨</div><b>STAY</b><small>Hotels • Apartments</small><br><small style="color:#2563EB;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='food.html'"><div>🍔</div><b>FOOD</b><small>Restaurants • Delivery</small><br><small style="color:#FF5A00;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='ride.html'"><div>🚕</div><b>RIDE</b><small>Taxi • Moto • Car</small><br><small style="color:#111;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='travel.html'"><div>✈️</div><b>TRAVEL</b><small>Flights • Bus • Train</small><br><small style="color:#0B3D91;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='talent.html'"><div>🎤</div><b>TALENT & EVENTS</b><small>Artists • Weddings</small><br><small style="color:#7C3AED;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='houses.html'"><div>🏠</div><b>HOUSES</b><small>Rent • Buy • Land</small><br><small style="color:#059669;font-weight:bold">Open →</small></div>
+<div class="card wide" onclick="location.href='index.html'"><div style="font-size:40px">🌍</div><div><b style="font-size:17px">Explore The World</b><br><small>50+ Countries • 1000+ Cities • One App - BOOKME</small></div></div>
+</div>
+
+<div class="secHead"><b>🌍 Explore Beautiful Cities</b><a href="#">See all ></a></div>
+<div class="cityRow">
+<div class="city"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400"><b>🇦🇪 Dubai</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400"><b>🇫🇷 Paris</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400"><b>🇺🇸 New York</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400"><b>🇬🇧 London</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400"><b>🇳🇬 Lagos</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=400"><b>🇨🇲 Douala</b></div>
+</div>
+
+<div class="secHead"><b>🔥 Trending Now</b><a href="#">See all ></a></div>
+<div class="feat"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=300"><div><b>Hotel La Falaise Douala</b><br><small>⭐ 4.8 • Bonanjo, Douala</small><br><b style="color:#FF5A00">85,000 FCFA / night</b></div></div>
+<div class="feat"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=300"><div><b>Mama Ndole - Yaounde</b><br><small>⭐ 4.8 • Bastos, Yaounde</small><br><b style="color:#FF5A00">From 2,500 FCFA</b></div></div>
+<div class="feat"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=300"><div><b>Yaounde → Dubai Flight</b><br><small>⭐ 4.9 • Emirates • 7h</small><br><b style="color:#FF5A00">450,000 FCFA</b></div></div>
+
+<div style="padding:0 15px"><h3>🆘 Need Help? BOOKME Support</h3>
+<div class="feat"><div style="width:100%"><b>💬 WhatsApp - 24/7</b><p style="font-size:13px;color:#555">+237 652 859 899</p><button style="background:#25D366;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME, I need help')">Chat on WhatsApp</button></div></div>
+<div class="feat"><div style="width:100%"><b>📞 Call Us</b><p style="font-size:13px;color:#555">+237 652 859 899</p><button style="background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='tel:+237652859899'">Call Now</button></div></div>
+<div class="feat"><div style="width:100%"><b>📧 Email Us</b><p style="font-size:13px;color:#555">Kingahmadsonjr@gmail.com</p><button style="background:#007bff;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">Send Email</button></div></div>
+</div>
+
+<div class="helpbtn" onclick="openModal('helpModal')">💬</div>
+<div class="bottom"><div class="active">🏠<br>Home</div><div>🔍<br>Search</div><div>📅<br>Bookings</div><div onclick="openModal('helpModal')">🆘<br>Help</div><div>👤<br>Profile</div></div>
+
+<div class="modal" id="helpModal"><div class="box"><span class="close" onclick="closeModal('helpModal')">×</span><h2>🆘 BOOKME Support</h2><p>We are here 24/7!</p><button style="background:#25D366" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME, I need help')">💬 WhatsApp: +237 652 859 899</button><button style="background:#111" onclick="window.location.href='tel:+237652859899'">📞 Call: +237 652 859 899</button><button style="background:#007bff" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">📧 Email: Kingahmadsonjr@gmail.com</button></div></div>
+<div class="modal" id="authModal"><div class="box"><span class="close" onclick="closeModal('authModal')">×</span><h2>Join BOOKME - Free</h2><select><option>Customer - I want to Book</option><option>Owner - Hotel/House/Car</option><option>Driver / Agent</option></select><input placeholder="Full Name - Ahmad Abubakar"><input placeholder="Phone - 652859899"><input placeholder="City - Ngaoundere"><button onclick="closeModal('authModal');alert('Welcome to BOOKME! 🎉')">Create My Account ✅</button><p style="text-align:center;font-size:12px;color:#888">Need help? WhatsApp +237 652 859 899</p></div></div>
+<script>
+function openModal(id){document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}
+let cities=["Where do you want to go? Lagos, Nigeria...","Where do you want to go? Dubai, UAE...","Where do you want to go? Paris, France...","Where do you want to go? New York, USA...","Where do you want to go? London, UK...","Where do you want to go? Yaounde, Cameroon...","Where do you want to go? Douala, Cameroon..."];
+let ci=0;setInterval(()=>{let inp=document.getElementById('homeSearch');if(document.activeElement!==inp){inp.placeholder=cities[ci];ci=(ci+1)%cities.length}},1500);
+</script>
+</body></html>

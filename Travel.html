@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOKME TRAVEL - Worldwide</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#EEF6FF;padding-bottom:80px}
+.top{background:linear-gradient(180deg,#0B3D91,#2563EB);color:#fff;padding:14px 15px 20px;border-radius:0 0 22px 22px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;line-height:1}.logo span{color:#00C6FF}.logo small{font-size:8px;letter-spacing:1px;background:#00C6FF;color:#111;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:2px}
+.hero{font-size:21px;font-weight:900;margin:14px 0 4px}.hero span{color:#00E5FF}
+.sub{font-size:13px;opacity:.9;margin-bottom:12px}
+.search{background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.search input{width:100%;border:1px solid #ddd;border-radius:10px;padding:10px;margin:4px 0;outline:none}
+.search button{width:100%;background:#FF7A00;color:#fff;border:none;padding:12px;border-radius:12px;font-weight:bold;margin-top:6px}
+.ticker{background:#111;color:#00E5FF;padding:7px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold}
+.ticker span{display:inline-block;animation:move 28s linear infinite}@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.tabs{display:flex;gap:8px;padding:14px 15px;overflow:auto}.tab{border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px;white-space:nowrap;font-weight:bold;font-size:13px}.tab.active{background:#0B3D91;color:#fff;border-color:#0B3D91}
+.sec{display:flex;justify-content:space-between;padding:0 15px}.sec a{color:#2563EB;font-weight:bold;text-decoration:none}
+.banner{margin:12px 15px;border-radius:16px;overflow:hidden;position:relative;height:150px}.banner img{width:100%;height:100%;object-fit:cover}.bannerTxt{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}.bannerTxt b{font-size:18px}
+.card{margin:14px 15px;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #eee;background:#fff}
+.card img{width:100%;height:170px;object-fit:cover;display:block}
+.cardBody{padding:12px}.cardBody h3{font-size:17px}.cardBody p{color:#777;font-size:12px;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.price{color:#FF5A00;font-weight:900;font-size:18px}.price small{color:#555;font-size:12px;font-weight:normal}
+.book{background:#FF7A00;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold}
+.rating{position:absolute;background:#fff;color:#111;padding:4px 8px;border-radius:10px;font-size:12px;font-weight:900;margin:10px}
+.imgWrap{position:relative}
+.cityRow{display:flex;gap:10px;overflow:auto;padding:10px 15px}.city{min-width:130px;border-radius:14px;overflow:hidden;position:relative;height:110px}.city img{width:100%;height:100%;object-fit:cover}.city b{position:absolute;bottom:8px;left:8px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.bottom div{text-align:center;font-size:11px;color:#888}.bottom div.active{color:#0B3D91;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;align-items:flex-end}.modal.open{display:flex}.box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}.box button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin-top:10px;color:#fff}
+.helpbtn{position:fixed;bottom:80px;right:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:25;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
+</style></head><body>
+
+<div class="ticker"><span>🌍 WORLDWIDE TRAVEL • Lagos → Dubai • Yaounde → Paris • Douala → New York • Nairobi → London • Abuja → Toronto • Accra → London • BOOKME TRAVEL • </span></div>
+
+<div class="top">
+<div class="head"><div class="logo">BOOK<span>ME</span><br><small>✈️ TRAVEL</small><br><small style="background:transparent;padding:0;font-size:7px;color:#fff">FLIGHT • BUS • TRAIN • FERRY</small></div><div style="font-size:22px">🔔 👤</div></div>
+<div class="hero">Fly, Ride, Travel - <span>Anywhere In The World</span></div>
+<div class="sub">Cheapest Flights • Comfortable Buses • Fast Trains</div>
+<div class="search">
+<input id="fromCity" placeholder="From? Yaounde, Cameroon...">
+<input id="toCity" placeholder="To? Dubai, UAE...">
+<input type="date" value="2026-12-20">
+<button onclick="openModal('bookModal')">🔍 Search Travel →</button>
+</div>
+</div>
+
+<div class="tabs"><div class="tab active">✈️ Flights</div><div class="tab">🚌 Bus</div><div class="tab">🚆 Train</div><div class="tab">⛴️ Ferry</div></div>
+
+<div class="banner"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800"><div class="bannerTxt"><b>✈️ Yaounde → Dubai - From 450,000 FCFA</b><br><small>Emirates • Direct • Book Today, Fly Tomorrow</small></div></div>
+
+<div class="sec"><b>🌍 Fly To Beautiful Cities</b><a href="#">See all ></a></div>
+<div class="cityRow">
+<div class="city"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400"><b>🇦🇪 Dubai</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=400"><b>🇫🇷 Paris</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=400"><b>🇺🇸 New York</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=400"><b>🇬🇧 London</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?w=400"><b>🇳🇬 Lagos</b></div>
+</div>
+
+<div class="sec"><b>Popular Trips For You</b><a href="#">See all ></a></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 4.9 • Direct • 1h 10m</div><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800"></div><div class="cardBody"><h3>Yaounde → Douala ✈️</h3><p>Camair-Co • Today, 2:30 PM • Economy</p><p>🧳 23kg Bag Included • 🍽️ Meal</p><div class="row"><div class="price">45,000 <small>FCFA</small></div><button class="book" onclick="openModal('bookModal')">Book Flight</button></div></div></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 4.9 • Direct • 7h</div><img src="https://images.unsplash.com/photo-1474302770737-173ee21bab63?w=800"></div><div class="cardBody"><h3>Lagos → Dubai ✈️</h3><p>Emirates • Tomorrow, 10:00 PM • Economy</p><p>🧳 30kg Bag • 🎬 Entertainment • 🍽️ Meal</p><div class="row"><div class="price">450,000 <small>FCFA</small></div><button class="book" onclick="openModal('bookModal')">Book Flight</button></div></div></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 4.8 • VIP Bus • 6h</div><img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=800"></div><div class="cardBody"><h3>Ngaoundere → Yaounde 🚌</h3><p>Touristique Express • Daily 7 AM • VIP AC</p><p>💺 Comfort Seat • 📶 WiFi • 🔌 Charging</p><div class="row"><div class="price">12,000 <small>FCFA</small></div><button class="book" onclick="openModal('bookModal')">Book Bus</button></div></div></div>
+
+<div style="padding:0 15px"><h3>🆘 Need Help? BOOKME Support</h3>
+<div class="card" style="padding:14px"><b>💬 WhatsApp - 24/7</b><p style="color:#555;font-size:13px">+237 652 859 899</p><button style="background:#25D366;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME TRAVEL, I need help')">Chat on WhatsApp</button></div>
+<div class="card" style="padding:14px"><b>📞 Call Us</b><p style="color:#555;font-size:13px">+237 652 859 899</p><button style="background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='tel:+237652859899'">Call Now</button></div>
+<div class="card" style="padding:14px"><b>📧 Email Us</b><p style="color:#555;font-size:13px">Kingahmadsonjr@gmail.com</p><button style="background:#007bff;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">Send Email</button></div>
+</div>
+
+<div class="helpbtn" onclick="openModal('helpModal')">💬</div>
+<div class="bottom"><div class="active">🏠<br>Home</div><div>🔍<br>Search</div><div>✈️<br>My Trips</div><div onclick="openModal('helpModal')">🆘<br>Help</div><div>👤<br>Profile</div></div>
+
+<div class="modal" id="helpModal"><div class="box"><h2>🆘 BOOKME Support</h2><p>We are here 24/7!</p><button style="background:#25D366" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME, I need help')">💬 WhatsApp: +237 652 859 899</button><button style="background:#111" onclick="window.location.href='tel:+237652859899'">📞 Call: +237 652 859 899</button><button style="background:#007bff" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">📧 Email: Kingahmadsonjr@gmail.com</button><button style="background:#888" onclick="closeModal('helpModal')">Close</button></div></div>
+<div class="modal" id="bookModal"><div class="box"><h2>Book Your Travel</h2><p>Pay with MTN MoMo / Orange Money / Card</p><button style="background:#FF5A00" onclick="alert('Travel Booked! ✅ E-Ticket will come to your WhatsApp!');closeModal('bookModal')">Confirm Booking ✅</button><button style="background:#888" onclick="closeModal('bookModal')">Close</button></div></div>
+<script>
+function openModal(id){document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}
+let froms=["From? Yaounde, Cameroon...","From? Douala, Cameroon...","From? Lagos, Nigeria...","From? Nairobi, Kenya...","From? Abuja, Nigeria..."];
+let tos=["To? Dubai, UAE...","To? Paris, France...","To? New York, USA...","To? London, UK...","To? Toronto, Canada..."];
+let ti=0;setInterval(()=>{let f=document.getElementById('fromCity');let t=document.getElementById('toCity');if(document.activeElement!==f)f.placeholder=froms[ti];if(document.activeElement!==t)t.placeholder=tos[ti];ti=(ti+1)%froms.length},1800);
+</script>
+</body></html>

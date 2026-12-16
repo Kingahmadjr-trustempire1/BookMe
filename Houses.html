@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOOKME HOUSES - Rent & Buy</title>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#F0FFF4;padding-bottom:80px}
+.top{background:linear-gradient(180deg,#059669,#10B981);color:#fff;padding:14px 15px 20px;border-radius:0 0 22px 22px}
+.head{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900;line-height:1}.logo span{color:#FFD166}.logo small{font-size:8px;letter-spacing:1px;background:#FFD166;color:#111;padding:2px 6px;border-radius:4px;display:inline-block;margin-top:2px}
+.hero{font-size:21px;font-weight:900;margin:14px 0 4px}.hero span{color:#FFD166}
+.sub{font-size:13px;opacity:.9;margin-bottom:12px}
+.search{background:#fff;border-radius:25px;display:flex;align-items:center;padding:5px 5px 5px 14px;color:#888;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.search input{flex:1;border:none;outline:none;padding:9px}.search button{background:#059669;color:#fff;border:none;padding:9px 14px;border-radius:20px;font-weight:bold}
+.filters{display:flex;gap:8px;margin-top:12px;overflow:auto}.filters div{background:#fff;color:#111;padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.ticker{background:#111;color:#FFD166;padding:7px 0;overflow:hidden;white-space:nowrap;font-size:12px;font-weight:bold}
+.ticker span{display:inline-block;animation:move 28s linear infinite}@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.tabs{display:flex;gap:8px;padding:14px 15px;overflow:auto}.tab{border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px;white-space:nowrap;font-weight:bold;font-size:13px}.tab.active{background:#059669;color:#fff;border-color:#059669}
+.sec{display:flex;justify-content:space-between;padding:0 15px}.sec a{color:#059669;font-weight:bold;text-decoration:none}
+.banner{margin:12px 15px;border-radius:16px;overflow:hidden;position:relative;height:150px}.banner img{width:100%;height:100%;object-fit:cover}.bannerTxt{position:absolute;bottom:0;left:0;right:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff}.bannerTxt b{font-size:18px}
+.card{margin:14px 15px;border-radius:16px;overflow:hidden;box-shadow:0 3px 12px #eee;background:#fff}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.cardBody{padding:12px}.cardBody h3{font-size:17px}.cardBody p{color:#777;font-size:12px;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.price{color:#059669;font-weight:900;font-size:18px}.price small{color:#555;font-size:12px;font-weight:normal}
+.book{background:#059669;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold}
+.rating{position:absolute;background:#fff;color:#111;padding:4px 8px;border-radius:10px;font-size:12px;font-weight:900;margin:10px}
+.imgWrap{position:relative}
+.cityRow{display:flex;gap:10px;overflow:auto;padding:10px 15px}.city{min-width:130px;border-radius:14px;overflow:hidden;position:relative;height:110px}.city img{width:100%;height:100%;object-fit:cover}.city b{position:absolute;bottom:8px;left:8px;color:#fff;font-size:13px;text-shadow:0 1px 4px #000}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #eee}.bottom div{text-align:center;font-size:11px;color:#888}.bottom div.active{color:#059669;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;align-items:flex-end}.modal.open{display:flex}.box{background:#fff;width:100%;border-radius:20px 20px 0 0;padding:20px;max-height:85vh;overflow:auto}
+.box input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}.box button{width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin-top:10px;color:#fff}
+.helpbtn{position:fixed;bottom:80px;right:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;z-index:25;box-shadow:0 4px 10px rgba(0,0,0,.3);cursor:pointer}
+</style></head><body>
+
+<div class="ticker"><span>🌍 WORLDWIDE HOUSES • Lagos, Nigeria • Dubai, UAE • Paris, France • London, UK • Yaounde, Cameroon • Douala, Cameroon • Nairobi, Kenya • New York, USA • Toronto, Canada • BOOKME HOUSES • </span></div>
+
+<div class="top">
+<div class="head"><div class="logo">BOOK<span>ME</span><br><small>🏠 HOUSES</small><br><small style="background:transparent;padding:0;font-size:7px;color:#fff">RENT • BUY • LAND • APARTMENTS • VILLAS</small></div><div style="font-size:22px">🔔 👤</div></div>
+<div class="hero">Find Your Dream Home, <span>Anywhere</span></div>
+<div class="sub">Apartments • Villas • Land • Houses - Rent & Buy Worldwide</div>
+<div class="search">🔍 <input id="houseSearch" placeholder="Search house? Plateau, Ngaoundere..."><button>🏠</button></div>
+<div class="filters"><div>📍 Douala, CM ⌄</div><div>💰 50k - 500k ⌄</div><div>🛏️ 2 Beds ⌄</div><div>🏠 Rent / Buy ⌄</div></div>
+</div>
+
+<div class="tabs"><div class="tab active">🏠 All</div><div class="tab">🏢 Apartments</div><div class="tab">🏡 Villas</div><div class="tab">🏘️ Houses</div><div class="tab">🌍 Land</div></div>
+
+<div class="banner"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"><div class="bannerTxt"><b>🏡 New Villa in Douala - Bonanjo</b><br><small>5 Beds • Pool • Garden • From 500,000 FCFA/month</small></div></div>
+
+<div class="sec"><b>🌍 Homes In Beautiful Cities</b><a href="#">See all ></a></div>
+<div class="cityRow">
+<div class="city"><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400"><b>🇨🇲 Douala</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400"><b>🇳🇬 Lagos</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400"><b>🇫🇷 Paris</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400"><b>🇦🇪 Dubai</b></div>
+<div class="city"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=400"><b>🇺🇸 New York</b></div>
+</div>
+
+<div class="sec"><b>Recommended Homes For You</b><a href="#">See all ></a></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 4.9 • Verified ✓</div><img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"></div><div class="cardBody"><h3>Modern Apartment - Plateau ✓</h3><p>📍 Plateau, Ngaoundere • 2 Beds • 1 Bath • 85m²</p><p>📶 WiFi • 🅿️ Parking • 🔒 Security • 💡 Water 24/7</p><div class="row"><div class="price">150,000 <small>FCFA / month</small></div><button class="book" onclick="openModal('bookModal')">View House</button></div></div></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 5.0 • Verified ✓</div><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800"></div><div class="cardBody"><h3>Luxury Villa - Bonanjo ✓</h3><p>📍 Bonanjo, Douala • 5 Beds • 4 Baths • Pool</p><p>🏊 Pool • 🌳 Garden • 🅿️ Garage • 👮 Guard</p><div class="row"><div class="price">500,000 <small>FCFA / month</small></div><button class="book" onclick="openModal('bookModal')">View House</button></div></div></div>
+
+<div class="card"><div class="imgWrap"><div class="rating">⭐ 4.8 • For Sale</div><img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800"></div><div class="cardBody"><h3>Family House - Bastos, Yaounde ✓</h3><p>📍 Bastos, Yaounde • 4 Beds • 3 Baths • 300m²</p><p>🌍 Land Included • 📄 Title Deed • Ready To Move</p><div class="row"><div class="price">85,000,000 <small>FCFA - Buy</small></div><button class="book" onclick="openModal('bookModal')">Buy House</button></div></div></div>
+
+<div style="padding:0 15px"><h3>🆘 Need Help? BOOKME Support</h3>
+<div class="card" style="padding:14px"><b>💬 WhatsApp - 24/7</b><p style="color:#555;font-size:13px">+237 652 859 899</p><button style="background:#25D366;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME HOUSES, I need help')">Chat on WhatsApp</button></div>
+<div class="card" style="padding:14px"><b>📞 Call Us</b><p style="color:#555;font-size:13px">+237 652 859 899</p><button style="background:#111;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='tel:+237652859899'">Call Now</button></div>
+<div class="card" style="padding:14px"><b>📧 Email Us</b><p style="color:#555;font-size:13px">Kingahmadsonjr@gmail.com</p><button style="background:#007bff;color:#fff;border:none;padding:10px 16px;border-radius:20px;font-weight:bold;margin-top:6px" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">Send Email</button></div>
+</div>
+
+<div class="helpbtn" onclick="openModal('helpModal')">💬</div>
+<div class="bottom"><div class="active">🏠<br>Home</div><div>🔍<br>Search</div><div>♡<br>Saved</div><div onclick="openModal('helpModal')">🆘<br>Help</div><div>👤<br>Profile</div></div>
+
+<div class="modal" id="helpModal"><div class="box"><h2>🆘 BOOKME Support</h2><p>We are here 24/7!</p><button style="background:#25D366" onclick="window.open('https://wa.me/237652859899?text=Hello BOOKME, I need help')">💬 WhatsApp: +237 652 859 899</button><button style="background:#111" onclick="window.location.href='tel:+237652859899'">📞 Call: +237 652 859 899</button><button style="background:#007bff" onclick="window.location.href='mailto:Kingahmadsonjr@gmail.com'">📧 Email: Kingahmadsonjr@gmail.com</button><button style="background:#888" onclick="closeModal('helpModal')">Close</button></div></div>
+<div class="modal" id="bookModal"><div class="box"><h2>Book Viewing / Buy</h2><input placeholder="Your Name"><input placeholder="Your Phone"><button style="background:#059669" onclick="alert('Request Sent! ✅ Agent will call you to arrange viewing!');closeModal('bookModal')">Request Viewing ✅</button><button style="background:#888" onclick="closeModal('bookModal')">Close</button></div></div>
+<script>
+function openModal(id){document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}
+let houses=["Search house? Plateau, Ngaoundere...","Search house? Bonanjo, Douala...","Search house? Bastos, Yaounde...","Search house? Lekki, Lagos...","Search house? Marina, Dubai...","Search house? Manhattan, New York..."];
+let hi=0;setInterval(()=>{let inp=document.getElementById('houseSearch');if(document.activeElement!==inp){inp.placeholder=houses[hi];hi=(hi+1)%houses.length}},1500);
+</script>
+</body></html>
