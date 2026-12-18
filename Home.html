@@ -39,13 +39,13 @@
 
 <div class="secHead"><b>All Services - Worldwide</b><span>6 Services • 50+ Countries</span></div>
 <div class="grid">
-<div class="card" onclick="location.href='index.html'"><div>🏨</div><b>STAY</b><small>Hotels • Apartments</small><br><small style="color:#2563EB;font-weight:bold">Open →</small></div>
-<div class="card" onclick="location.href='food.html'"><div>🍔</div><b>FOOD</b><small>Restaurants • Delivery</small><br><small style="color:#FF5A00;font-weight:bold">Open →</small></div>
-<div class="card" onclick="location.href='ride.html'"><div>🚕</div><b>RIDE</b><small>Taxi • Moto • Car</small><br><small style="color:#111;font-weight:bold">Open →</small></div>
-<div class="card" onclick="location.href='travel.html'"><div>✈️</div><b>TRAVEL</b><small>Flights • Bus • Train</small><br><small style="color:#0B3D91;font-weight:bold">Open →</small></div>
-<div class="card" onclick="location.href='talent.html'"><div>🎤</div><b>TALENT & EVENTS</b><small>Artists • Weddings</small><br><small style="color:#7C3AED;font-weight:bold">Open →</small></div>
-<div class="card" onclick="location.href='houses.html'"><div>🏠</div><b>HOUSES</b><small>Rent • Buy • Land</small><br><small style="color:#059669;font-weight:bold">Open →</small></div>
-<div class="card wide" onclick="location.href='index.html'"><div style="font-size:40px">🌍</div><div><b style="font-size:17px">Explore The World</b><br><small>50+ Countries • 1000+ Cities • One App - BOOKME</small></div></div>
+<div class="card" onclick="location.href='Index.html'"><div>🏨</div><b>STAY</b><small>Hotels • Apartments</small><br><small style="color:#2563EB;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='Food.html'"><div>🍔</div><b>FOOD</b><small>Restaurants • Delivery</small><br><small style="color:#FF5A00;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='Ride.html'"><div>🚕</div><b>RIDE</b><small>Taxi • Moto • Car</small><br><small style="color:#111;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='Travel.html'"><div>✈️</div><b>TRAVEL</b><small>Flights • Bus • Train</small><br><small style="color:#0B3D91;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='Talent.html'"><div>🎤</div><b>TALENT & EVENTS</b><small>Artists • Weddings</small><br><small style="color:#7C3AED;font-weight:bold">Open →</small></div>
+<div class="card" onclick="location.href='Houses.html'"><div>🏠</div><b>HOUSES</b><small>Rent • Buy • Land</small><br><small style="color:#059669;font-weight:bold">Open →</small></div>
+<div class="card wide" onclick="location.href='Index.html'"><div style="font-size:40px">🌍</div><div><b style="font-size:17px">Explore The World</b><br><small>50+ Countries • 1000+ Cities • One App - BOOKME</small></div></div>
 </div>
 
 <div class="secHead"><b>🌍 Explore Beautiful Cities</b><a href="#">See all ></a></div>
@@ -76,6 +76,9 @@
 <div class="modal" id="authModal"><div class="box"><span class="close" onclick="closeModal('authModal')">×</span><h2>Join BOOKME - Free</h2><select><option>Customer - I want to Book</option><option>Owner - Hotel/House/Car</option><option>Driver / Agent</option></select><input placeholder="Full Name - Ahmad Abubakar"><input placeholder="Phone - 652859899"><input placeholder="City - Ngaoundere"><button onclick="closeModal('authModal');alert('Welcome to BOOKME! 🎉')">Create My Account ✅</button><p style="text-align:center;font-size:12px;color:#888">Need help? WhatsApp +237 652 859 899</p></div></div>
 <script>
 function openModal(id){document.getElementById(id).classList.add('open')}function closeModal(id){document.getElementById(id).classList.remove('open')}
+const serviceCards=[...document.querySelectorAll('.grid .card')];
+const searchBox=document.getElementById('homeSearch');
+searchBox.addEventListener('input',()=>{const q=searchBox.value.trim().toLowerCase();serviceCards.forEach(card=>{card.style.display=(!q||card.innerText.toLowerCase().includes(q))?'':'none';});});
 let cities=["Where do you want to go? Lagos, Nigeria...","Where do you want to go? Dubai, UAE...","Where do you want to go? Paris, France...","Where do you want to go? New York, USA...","Where do you want to go? London, UK...","Where do you want to go? Yaounde, Cameroon...","Where do you want to go? Douala, Cameroon..."];
 let ci=0;setInterval(()=>{let inp=document.getElementById('homeSearch');if(document.activeElement!==inp){inp.placeholder=cities[ci];ci=(ci+1)%cities.length}},1500);
 </script>
